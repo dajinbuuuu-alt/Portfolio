@@ -5,31 +5,63 @@
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Theme toggle
-  var root = document.documentElement;
-  var toggle = document.getElementById('themeToggle');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
+  // Local time in Harlingen, Texas (Central Time)
+  var clock = document.getElementById('localTime');
+  if (clock) {
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'America/Chicago'
+      });
+    } catch (err) {
+      fmt = null;
+    }
+    if (fmt) {
+      var tick = function () { clock.textContent = fmt.format(new Date()); };
+      tick();
+      window.setInterval(tick, 30000);
+    }
+  }
+
+  // Highlight the section you are reading in the index
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+
+  var visible = {};
+
+  function mark(id) {
+    links.forEach(function (link) {
+      if (link.getAttribute('data-section') === id) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   }
 
-  // Reveal on scroll
-  var items = document.querySelectorAll('.reveal');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    for (var i = 0; i < items.length; i++) items[i].classList.add('visible');
-    return;
+  function pick() {
+    var current = null;
+    sections.forEach(function (section) {
+      if (visible[section.id]) current = section.id;
+    });
+    if (current) mark(current);
   }
+
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
-      }
+      visible[entry.target.id] = entry.isIntersecting;
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  for (var j = 0; j < items.length; j++) io.observe(items[j]);
+    pick();
+  }, { rootMargin: '-25% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(function (section) { io.observe(section); });
+
+  // At the very bottom, keep About active
+  window.addEventListener('scroll', function () {
+    var doc = document.documentElement;
+    if ((window.innerHeight + window.scrollY) >= doc.scrollHeight - 4) mark('about');
+  }, { passive: true });
 })();

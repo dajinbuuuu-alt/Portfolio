@@ -3,299 +3,343 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dajin — Student Developer</title>
-  <meta name="description" content="Dajin is a student developer in Texas. He builds games, web apps and AI projects. See his projects and links to his GitHub.">
-  <meta name="theme-color" content="#0c0b10">
+  <title>Dajin (Daiyun Chen) — high school student in Harlingen, Texas</title>
+  <meta name="description" content="Dajin (Daiyun Chen) is a 14-year-old high school freshman in Harlingen, Texas. He builds small AI models, games and web projects. Notes on Cinder, Occultation, Project Icarus, Synapse and more.">
+  <meta name="theme-color" content="#f2ede2">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    })();
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Dajin, back to top">
-        <span class="brand-mark" aria-hidden="true">D</span>
-        <span class="brand-name">Dajin</span>
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
-          <span class="icon-sun" aria-hidden="true">☀</span>
-          <span class="icon-moon" aria-hidden="true">☾</span>
-        </button>
-      </nav>
-    </div>
+  <header class="mobile-bar">
+    <a class="mobile-name" href="#top" aria-label="Dajin, back to top">Dajin</a>
+    <nav class="mobile-nav" aria-label="Sections">
+      <a href="#work" data-section="work" aria-current="true">Work</a>
+      <a href="#more" data-section="more">More</a>
+      <a href="#now" data-section="now">Now</a>
+      <a href="#about" data-section="about">About</a>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="wrap">
-        <p class="eyebrow">Portfolio</p>
-        <h1>Dajin</h1>
-        <p class="tagline">Student developer in Texas. I build games, web apps and AI projects.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">See projects</a>
-          <a class="btn btn-ghost" href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            GitHub profile
-          </a>
-        </div>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <header class="intro">
+          <h1 class="name">Dajin</h1>
+          <p class="byline">Daiyun Chen <span>high school freshman in Harlingen, Texas</span></p>
+          <p class="pitch">I'm 14. I build small AI models, games and web projects. This page has the real notes on them, finished or not.</p>
+        </header>
+
+        <nav class="index" aria-label="Page index">
+          <p class="index-title">Index</p>
+          <ol>
+            <li>
+              <a href="#work" data-section="work" aria-current="true">
+                <span class="idx">01</span>
+                <span>Selected work</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#more" data-section="more">
+                <span class="idx">02</span>
+                <span>More repos</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#now" data-section="now">
+                <span class="idx">03</span>
+                <span>Now</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about" data-section="about">
+                <span class="idx">04</span>
+                <span>About</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
       </div>
-    </section>
 
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">About</p>
-          <h2>Hi, I'm Dajin.</h2>
-        </div>
-        <div class="about-grid">
-          <p class="about-text reveal">
-            I'm a student developer in Texas. I build games, web apps and AI projects.
-            Right now I'm training a small language model from scratch on Kaggle, building a
-            space RPG and web projects for TSA, and making interactive tools in the browser.
-            Everything I make is on my <a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub</a>.
-          </p>
-          <ul class="about-facts reveal">
-            <li><span class="fact-label">Based in</span><span>Texas</span></li>
-            <li><span class="fact-label">Focus</span><span>Games, web apps, AI</span></li>
-            <li><span class="fact-label">GitHub</span><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">@dajinbuuuu-alt</a></li>
-          </ul>
-        </div>
+      <div class="sidebar-foot">
+        <p>You are on <span class="file">index.html</span></p>
+        <p>Harlingen, TX · <span id="localTime">–:–</span></p>
+        <p><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub: @dajinbuuuu-alt <span class="arrow" aria-hidden="true">↗</span></a></p>
       </div>
-    </section>
+    </aside>
 
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">Projects</p>
-          <h2>Everything I've been working on</h2>
-          <p class="section-sub">All of my GitHub projects, each with what it really is and where to find it.</p>
+    <main class="main" id="main">
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title"><span class="sec-num">01</span>Selected work</h2>
+          <p class="section-intro">Five projects with real notes: what it is, what I built and the hard part. Open a margin note (<span aria-hidden="true">*</span>) for a small extra fact.</p>
         </div>
 
-        <div class="project-grid">
-
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark ember" aria-hidden="true">C</span>
-                <div>
-                  <h3>Cinder</h3>
-                  <p class="card-alias">also known as Ember</p>
-                </div>
+        <article class="project" id="cinder">
+          <div class="rail">
+            <p class="pnum">01</p>
+            <p class="pmeta"><span>Python</span><span>Public repo</span><span>In training</span></p>
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>A 40-step smoke test on the real data took the loss from 8.18 to 6.80.</p>
+            </details>
+          </div>
+          <div class="entry">
+            <h3 class="ptitle">Cinder</h3>
+            <p class="psub">A small language model that learns from TinyStories</p>
+            <dl class="notes">
+              <div class="note-row">
+                <dt>What it is</dt>
+                <dd>A GPT-style language model I am training from scratch on TinyStories. It is sized to fit Kaggle's free GPUs, and the first real run is still going.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              An AI language model that I am training from scratch. It is a small GPT-style model with its own
-              tokenizer, training loop and sampling scripts, built to run on Kaggle's free GPU.
-              Training runs are in progress.
-            </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#3572A5"></span>Python</span>
-              <span class="status">In training</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/dajinbuuuu-alt/Cinder" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark sky" aria-hidden="true">O</span>
-                <div>
-                  <h3>Occultation</h3>
-                </div>
+              <div class="note-row">
+                <dt>What I built</dt>
+                <dd>A BPE tokenizer with a 4,096-token vocabulary, 565M tokens of TinyStories tokenized for training, and the model in PyTorch: causal attention, SwiGLU, RMSNorm and a tied output head. The training loop uses fp16, AdamW, a warmup-plus-cosine schedule and resumable checkpoints. The first run is 27.53M parameters over 1.83B tokens. A separate script prints validation loss and perplexity and samples text from a checkpoint.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              An n-body orbital dynamics and occultation simulator in one HTML file. It is new, so it may take
-              a moment to show up on GitHub.
-            </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#e34c26"></span>HTML</span>
-              <span class="status">New</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/dajinbuuuu-alt/Occultation" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark violet" aria-hidden="true">V</span>
-                <div>
-                  <h3>VideoGame</h3>
-                  <p class="card-alias">TSA Video Game Design</p>
-                </div>
+              <div class="note-row">
+                <dt>The hard part</dt>
+                <dd>Kaggle gives about 30 GPU hours a week, so a long run cannot finish in one sitting. Each checkpoint keeps the weights, optimizer state, AMP scaler, step and learning-rate schedule, so the same command picks up in a new session with a higher step count.</dd>
               </div>
-              <span class="chip chip-private">Private</span>
-            </div>
-            <p class="card-desc">
-              A space-based RPG for TSA Video Game Design 2026–2027. Players move forward by solving puzzles
-              with their character's skills and stats, not by combat.
+            </dl>
+            <p class="plinks">
+              <a href="https://github.com/dajinbuuuu-alt/Cinder" target="_blank" rel="noopener">Cinder repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
             </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#e34c26"></span>HTML</span>
-              <span class="status">In progress</span>
-            </div>
-            <div class="card-links">
-              <a href="https://tsavideogame.dajinbuuuu.workers.dev/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-              <span class="link-note">Repo is private</span>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark amber" aria-hidden="true">S</span>
-                <div>
-                  <h3>TSA-Webmaster</h3>
-                  <p class="card-alias">Synapse — AI Literacy Portal</p>
-                </div>
+        <article class="project" id="occultation">
+          <div class="rail">
+            <p class="pnum">02</p>
+            <p class="pmeta"><span>HTML</span><span>Canvas 2D</span><span>Public repo</span><span>Live</span></p>
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>Inside the simulator, ? lists every shortcut. Space pauses the run, and Alt-drag measures distance and period.</p>
+            </details>
+          </div>
+          <div class="entry">
+            <h3 class="ptitle">Occultation</h3>
+            <p class="psub">A 2-D N-body orbital dynamics simulator in one HTML file</p>
+            <dl class="notes">
+              <div class="note-row">
+                <dt>What it is</dt>
+                <dd>An orbital dynamics and astrophysics simulator that runs in the browser. The whole simulator is one self-contained HTML file: no install, no build step, no network.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              Synapse, a gamified AI literacy course for grades 9–12, made for a competition.
-              Built with React, Vite, TypeScript and Tailwind CSS.
-            </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#3178c6"></span>TypeScript</span>
-              <span class="status">Competition project</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/dajinbuuuu-alt/TSA-Webmaster" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark teal" aria-hidden="true">A</span>
-                <div>
-                  <h3>TSA-Webmaster26-27</h3>
-                  <p class="card-alias">Alearn</p>
-                </div>
+              <div class="note-row">
+                <dt>What I built</dt>
+                <dd>Newtonian gravity with a Velocity Verlet integrator and Plummer softening, optional momentum-conserving merges or elastic collisions, and a Canvas 2D renderer with trails, bloom and lensing around black holes. It has 25 scenarios, from the Solar System and a figure-8 three-body orbit to TRAPPIST-1 and a black hole with an accretion disk, plus eight missions and a Study workspace with an H-R diagram, light curves and a timer.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              A web project for the TSA Webmaster event, built as a single-page site titled Alearn.
-            </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#e34c26"></span>HTML</span>
-              <span class="status">TSA project</span>
-            </div>
-            <div class="card-links">
-              <a href="https://dajinbuuuu-alt.github.io/TSA-Webmaster26-27/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/dajinbuuuu-alt/TSA-Webmaster26-27" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark rose" aria-hidden="true">Co</span>
-                <div>
-                  <h3>Copiliot</h3>
-                  <p class="card-alias">Fluid study</p>
-                </div>
+              <div class="note-row">
+                <dt>The hard part</dt>
+                <dd>One file holds the physics, renderer, 25 scenarios, missions and study tools. Orbits have to stay trustworthy over long runs, so there is a Conservation panel that prints kinetic, potential and total energy, angular momentum and the drift since load. It lets you check how much error the integrator has picked up.</dd>
               </div>
-              <span class="chip chip-private">Private</span>
-            </div>
-            <p class="card-desc">
-              An interactive fluid simulation that runs in the browser with WebGL 2. Drag to create flows,
-              click to splash. It lives in one HTML file.
+            </dl>
+            <p class="plinks">
+              <a href="https://occultation.pages.dev/" target="_blank" rel="noopener">Open the simulator <span class="arrow" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dajinbuuuu-alt/Occultation" target="_blank" rel="noopener">Occultation repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
             </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#e34c26"></span>HTML</span>
-              <span class="status">Web experiment</span>
-            </div>
-            <div class="card-links">
-              <span class="link-note">Private repo, no public link yet</span>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card reveal card-empty">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark muted" aria-hidden="true">V</span>
-                <div>
-                  <h3>Viral-Video-Game</h3>
-                </div>
+        <article class="project" id="icarus">
+          <div class="rail">
+            <p class="pnum">03</p>
+            <p class="pmeta"><span>HTML</span><span>Private repo</span><span>In progress</span><span>TSA 2026–27</span></p>
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>Act I is called Prologue. The lobby has brightness and volume settings before you get in.</p>
+            </details>
+          </div>
+          <div class="entry">
+            <h3 class="ptitle">Project Icarus</h3>
+            <p class="psub">A deep-space puzzle RPG for TSA · <span class="alias">repo named VideoGame</span></p>
+            <dl class="notes">
+              <div class="note-row">
+                <dt>What it is</dt>
+                <dd>A deep-space role-playing game that runs in the browser, built for TSA Video Game Design 2026–27. The live build opens on a cockpit screen: SIM DAY 214, O2 98%, PWR 87%, hull 100%.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              A new repo. Only a README is there now, so the work is coming.
-            </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#8b8799"></span>No code yet</span>
-              <span class="status">New repo, work coming</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/dajinbuuuu-alt/Viral-Video-Game" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="card reveal card-empty">
-            <div class="card-top">
-              <div class="card-title">
-                <span class="card-mark muted" aria-hidden="true">W</span>
-                <div>
-                  <h3>Website</h3>
-                </div>
+              <div class="note-row">
+                <dt>What I built</dt>
+                <dd>The game and its cockpit interface. It is playable at the live link and still in progress; the GitHub repo stays private for now.</dd>
               </div>
-              <span class="chip chip-public">Public</span>
-            </div>
-            <p class="card-desc">
-              A new repo with no files yet, so the work is coming.
+              <div class="note-row">
+                <dt>The hard part</dt>
+                <dd>The TSA prompt bans traditional combat. Players have to get through deep space with character stats, skills and branching dialogue, using them to solve environmental, logical or social puzzles instead of fighting.</dd>
+              </div>
+            </dl>
+            <p class="plinks">
+              <a href="https://tsavideogame.dajinbuuuu.workers.dev/" target="_blank" rel="noopener">Open Project Icarus <span class="arrow" aria-hidden="true">↗</span></a>
+              <span class="private-note">Repo is private</span>
             </p>
-            <div class="card-meta">
-              <span class="lang"><span class="dot" style="--c:#8b8799"></span>No code yet</span>
-              <span class="status">New repo, work coming</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/dajinbuuuu-alt/Website" target="_blank" rel="noopener">View repo <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </div>
+        </article>
 
+        <article class="project" id="synapse">
+          <div class="rail">
+            <p class="pnum">04</p>
+            <p class="pmeta"><span>TypeScript</span><span>React 19</span><span>Public repo</span><span>TSA Webmaster</span></p>
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>The app sums up its game loop in three lines: earn XP and RAM, spend it on Hard Drives, then compete in weekly leagues.</p>
+            </details>
+          </div>
+          <div class="entry">
+            <h3 class="ptitle">Synapse</h3>
+            <p class="psub">A gamified AI literacy course for TSA Webmaster · <span class="alias">repo named TSA-Webmaster</span></p>
+            <dl class="notes">
+              <div class="note-row">
+                <dt>What it is</dt>
+                <dd>An AI literacy course for grades 9–12 that plays like a game. It takes about two hours, needs no account, and saves progress on the device.</dd>
+              </div>
+              <div class="note-row">
+                <dt>What I built</dt>
+                <dd>Six units, from How AI Works to Building LLMs &amp; Neural Nets, plus a capstone where you write an AI policy for your own schoolwork. Around them: XP and RAM to earn, Hard Drives to spend it on, weekly leagues, a reward vault, cosmetics and a profile. Built with React, TypeScript, Vite and Tailwind CSS.</dd>
+              </div>
+              <div class="note-row">
+                <dt>The hard part</dt>
+                <dd>Keeping the course usable without an account: progress, XP, cosmetics, the vault and profiles all live in the browser and save on the device.</dd>
+              </div>
+            </dl>
+            <p class="plinks">
+              <a href="https://github.com/dajinbuuuu-alt/TSA-Webmaster" target="_blank" rel="noopener">Synapse repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="copiliot">
+          <div class="rail">
+            <p class="pnum">05</p>
+            <p class="pmeta"><span>HTML</span><span>WebGL 2</span><span>Private repo</span></p>
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>The corner hint on the page is the whole manual: drag to create, click to splash.</p>
+            </details>
+          </div>
+          <div class="entry">
+            <h3 class="ptitle">Copiliot</h3>
+            <p class="psub">Fluid, a real-time WebGL 2 study in one HTML file</p>
+            <dl class="notes">
+              <div class="note-row">
+                <dt>What it is</dt>
+                <dd>A fluid simulation that runs in the browser. Drag to create flows, click to splash. It is one HTML file with no libraries loaded.</dd>
+              </div>
+              <div class="note-row">
+                <dt>What I built</dt>
+                <dd>A real-time GPU simulation in raw WebGL 2. The canvas takes mouse and touch. The page checks for WebGL 2 and floating-point render targets, and shows a plain error message when the browser does not have them.</dd>
+              </div>
+              <div class="note-row">
+                <dt>The hard part</dt>
+                <dd>The effect depends on floating-point render targets on the GPU. If a browser or device lacks WebGL 2, nothing half-works: the page catches it and says what is missing.</dd>
+              </div>
+            </dl>
+            <p class="plinks">
+              <span class="private-note">Private repo · no public link yet</span>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="more" aria-labelledby="more-title">
+        <div class="section-head">
+          <h2 id="more-title"><span class="sec-num">02</span>More repos</h2>
+          <p class="section-intro">The rest of my GitHub list. Some are early or barely started. I would rather list them than hide them.</p>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <p class="footer-name">Dajin</p>
-        <p class="footer-note">Student developer in Texas. Games, web apps and AI.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub: @dajinbuuuu-alt</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> Dajin. Built with plain HTML, CSS and JS.</p>
-    </div>
-  </footer>
+        <ol class="repo-list">
+          <li class="repo">
+            <div class="repo-main">
+              <h3 class="repo-name">Alearn <span class="repo-alias">repo: TSA-Webmaster26-27</span></h3>
+              <p class="repo-desc">TSA Webmaster 2026–27 project. One HTML page with a dark layout; the content is still placeholder text.</p>
+            </div>
+            <p class="repo-links">
+              <a href="https://dajinbuuuu-alt.github.io/TSA-Webmaster26-27/" target="_blank" rel="noopener">Alearn live site <span class="arrow" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dajinbuuuu-alt/TSA-Webmaster26-27" target="_blank" rel="noopener">Alearn repo <span class="arrow" aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="repo">
+            <div class="repo-main">
+              <h3 class="repo-name">Viral-Video-Game</h3>
+              <p class="repo-desc">New public repo with only a README file. Work coming.</p>
+            </div>
+            <p class="repo-links">
+              <a href="https://github.com/dajinbuuuu-alt/Viral-Video-Game" target="_blank" rel="noopener">Viral-Video-Game repo <span class="arrow" aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="repo">
+            <div class="repo-main">
+              <h3 class="repo-name">Website</h3>
+              <p class="repo-desc">New public repo with no files yet. Work coming.</p>
+            </div>
+            <p class="repo-links">
+              <a href="https://github.com/dajinbuuuu-alt/Website" target="_blank" rel="noopener">Website repo <span class="arrow" aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="repo">
+            <div class="repo-main">
+              <h3 class="repo-name">Portfolio <span class="repo-alias">this site</span></h3>
+              <p class="repo-desc">The page you are reading: one HTML file, one stylesheet, one script, no build step.</p>
+            </div>
+            <p class="repo-links">
+              <a href="https://dajinbuuuu-alt.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio live site <span class="arrow" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/dajinbuuuu-alt/Portfolio" target="_blank" rel="noopener">Portfolio repo <span class="arrow" aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="now" aria-labelledby="now-title">
+        <div class="section-head">
+          <h2 id="now-title"><span class="sec-num">03</span>Now</h2>
+          <p class="section-intro">What I am doing right now, as of December 2026.</p>
+        </div>
+
+        <ul class="now-list">
+          <li>
+            <span class="what">Cinder</span>
+            <p>The first real run (27.53M parameters, 14,000 steps) is going on Kaggle's free GPUs. Two larger 117M-parameter runs are written down in RUNS.md but not started.</p>
+          </li>
+          <li>
+            <span class="what">Project Icarus</span>
+            <p>In progress for TSA Video Game Design 2026–27.</p>
+          </li>
+          <li>
+            <span class="what">Alearn</span>
+            <p>Early stage for TSA Webmaster 2026–27.</p>
+          </li>
+          <li>
+            <span class="what">School</span>
+            <p>Freshman year of high school in Harlingen, Texas.</p>
+          </li>
+        </ul>
+        <p class="updated">Last updated December 17, 2026.</p>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 id="about-title"><span class="sec-num">04</span>About</h2>
+        </div>
+
+        <div class="about-prose">
+          <p>I'm Daiyun Chen, and I go by Dajin online. I'm 14 and a high school freshman in Harlingen, Texas.</p>
+          <p>I learn by building. Right now that means a small language model, an orbit simulator, a space RPG and a few web apps for TSA (Technology Student Association). Some of my repos are finished, some are half-built, and a couple have barely started.</p>
+          <p>I work in Python and in the browser: HTML, CSS, JavaScript, TypeScript and React. Everything public is on GitHub at <a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">github.com/dajinbuuuu-alt <span class="arrow" aria-hidden="true">↗</span></a>.</p>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>Nine repos in all: five written up above and four under More repos.</p>
+        <p>Built with plain HTML, CSS and JS. No framework, no build step. Set in Fraunces and Instrument Sans.</p>
+        <p>© <span id="year">2026</span> Dajin (Daiyun Chen) · Harlingen, Texas</p>
+      </footer>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
