@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dajin (Daiyun Chen) — high school student in Harlingen, Texas</title>
-  <meta name="description" content="Dajin (Daiyun Chen) is a 14-year-old high school freshman in Harlingen, Texas. He builds small AI models, games and web projects. Notes on Cinder, Occultation, Project Icarus, Synapse and more.">
+  <title>Dajin (Daiyun Chen) — 14-year-old high school freshman in Harlingen, Texas</title>
+  <meta name="description" content="Dajin (Daiyun Chen) is a 14-year-old high school freshman in Harlingen, Texas. He builds small AI models, games and web projects. Full project pages for Cinder, Occultation, Project Icarus, Synapse and Copiliot.">
   <meta name="theme-color" content="#f2ede2">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="mobile-bar">
@@ -30,8 +30,8 @@
       <div class="sidebar-top">
         <header class="intro">
           <h1 class="name">Dajin</h1>
-          <p class="byline">Daiyun Chen <span>high school freshman in Harlingen, Texas</span></p>
-          <p class="pitch">I'm 14. I build small AI models, games and web projects. This page has the real notes on them, finished or not.</p>
+          <p class="byline">Daiyun Chen <span>14, high school freshman in Harlingen, Texas</span></p>
+          <p class="pitch">I'm 14. I build small AI models, games and web projects. This site has the real notes on them, finished or not.</p>
         </header>
 
         <nav class="index" aria-label="Page index">
@@ -81,177 +81,134 @@
       <section class="section" id="work" aria-labelledby="work-title">
         <div class="section-head">
           <h2 id="work-title"><span class="sec-num">01</span>Selected work</h2>
-          <p class="section-intro">Five projects with real notes: what it is, what I built and the hard part. Open a margin note (<span aria-hidden="true">*</span>) for a small extra fact.</p>
+          <p class="section-intro">Five projects, each with its own full page: the notes, the tech and real screenshots where a live site exists. Open any card or title.</p>
         </div>
 
-        <article class="project" id="cinder">
-          <div class="rail">
-            <p class="pnum">01</p>
-            <p class="pmeta"><span>Python</span><span>Public repo</span><span>In training</span></p>
+        <article class="project-card" id="cinder">
+          <div class="card-top">
+            <span class="pnum">01</span>
+            <span class="meta-dots"><span>Python</span><span>Public repo</span><span>In training</span></span>
             <details class="margin-note">
               <summary>note <span class="star" aria-hidden="true">*</span></summary>
               <p>A 40-step smoke test on the real data took the loss from 8.18 to 6.80.</p>
             </details>
           </div>
-          <div class="entry">
-            <h3 class="ptitle">Cinder</h3>
-            <p class="psub">A small language model that learns from TinyStories</p>
-            <dl class="notes">
-              <div class="note-row">
-                <dt>What it is</dt>
-                <dd>A GPT-style language model I am training from scratch on TinyStories. It is sized to fit Kaggle's free GPUs, and the first real run is still going.</dd>
-              </div>
-              <div class="note-row">
-                <dt>What I built</dt>
-                <dd>A BPE tokenizer with a 4,096-token vocabulary, 565M tokens of TinyStories tokenized for training, and the model in PyTorch: causal attention, SwiGLU, RMSNorm and a tied output head. The training loop uses fp16, AdamW, a warmup-plus-cosine schedule and resumable checkpoints. The first run is 27.53M parameters over 1.83B tokens. A separate script prints validation loss and perplexity and samples text from a checkpoint.</dd>
-              </div>
-              <div class="note-row">
-                <dt>The hard part</dt>
-                <dd>Kaggle gives about 30 GPU hours a week, so a long run cannot finish in one sitting. Each checkpoint keeps the weights, optimizer state, AMP scaler, step and learning-rate schedule, so the same command picks up in a new session with a higher step count.</dd>
-              </div>
-            </dl>
-            <p class="plinks">
-              <a href="https://github.com/dajinbuuuu-alt/Cinder" target="_blank" rel="noopener">Cinder repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            </p>
+          <a class="panel panel--ink" href="projects/cinder/" aria-label="Open the Cinder project page">
+            <div class="panel-main">
+              <h3 class="panel-title">Cinder</h3>
+              <span class="panel-sub">A small language model that learns from TinyStories</span>
+            </div>
+            <div class="panel-facts">
+              <span class="fact"><b>27.53M</b> parameters</span>
+              <span class="fact"><b>4,096</b>-token vocabulary</span>
+              <span class="fact"><b>1.83B</b> tokens in the first run</span>
+            </div>
+          </a>
+          <div class="card-foot">
+            <p class="card-line">A GPT-style model trained from scratch on TinyStories, with its own tokenizer and a training loop that saves and resumes on Kaggle's free GPUs.</p>
+            <p class="card-more"><a href="projects/cinder/">Read the Cinder page <span class="arrow arrow--go" aria-hidden="true">→</span></a></p>
           </div>
         </article>
 
-        <article class="project" id="occultation">
-          <div class="rail">
-            <p class="pnum">02</p>
-            <p class="pmeta"><span>HTML</span><span>Canvas 2D</span><span>Public repo</span><span>Live</span></p>
+        <article class="project-card" id="occultation">
+          <div class="card-top">
+            <span class="pnum">02</span>
+            <span class="meta-dots"><span>HTML</span><span>Canvas 2D</span><span>Public repo</span><span>Live</span></span>
             <details class="margin-note">
               <summary>note <span class="star" aria-hidden="true">*</span></summary>
               <p>Inside the simulator, ? lists every shortcut. Space pauses the run, and Alt-drag measures distance and period.</p>
             </details>
           </div>
-          <div class="entry">
-            <h3 class="ptitle">Occultation</h3>
+          <div class="card-title">
+            <h3 class="ptitle"><a href="projects/occultation/">Occultation</a></h3>
             <p class="psub">A 2-D N-body orbital dynamics simulator in one HTML file</p>
-            <figure class="shot">
+          </div>
+          <figure class="shot shot--card">
+            <a href="projects/occultation/" aria-label="Open the Occultation project page">
               <img src="images/occultation.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the Occultation simulator on its Stellar nursery scenario. The centre shows glowing bodies on curved orbital trails around a young star, with panels on the left and right for the scenario list, controls and body spawner.">
-              <figcaption>Live at occultation.pages.dev · Stellar nursery scenario · captured December 17, 2026.</figcaption>
-            </figure>
-            <dl class="notes">
-              <div class="note-row">
-                <dt>What it is</dt>
-                <dd>An orbital dynamics and astrophysics simulator that runs in the browser. The whole simulator is one self-contained HTML file: no install, no build step, no network.</dd>
-              </div>
-              <div class="note-row">
-                <dt>What I built</dt>
-                <dd>Newtonian gravity with a Velocity Verlet integrator and Plummer softening, optional momentum-conserving merges or elastic collisions, and a Canvas 2D renderer with trails, bloom and lensing around black holes. It has 25 scenarios, from the Solar System and a figure-8 three-body orbit to TRAPPIST-1 and a black hole with an accretion disk, plus eight missions and a Study workspace with an H-R diagram, light curves and a timer.</dd>
-              </div>
-              <div class="note-row">
-                <dt>The hard part</dt>
-                <dd>One file holds the physics, renderer, 25 scenarios, missions and study tools. Orbits have to stay trustworthy over long runs, so there is a Conservation panel that prints kinetic, potential and total energy, angular momentum and the drift since load. It lets you check how much error the integrator has picked up.</dd>
-              </div>
-            </dl>
-            <p class="plinks">
-              <a href="https://occultation.pages.dev/" target="_blank" rel="noopener">Open the simulator <span class="arrow" aria-hidden="true">↗</span></a>
-              <a href="https://github.com/dajinbuuuu-alt/Occultation" target="_blank" rel="noopener">Occultation repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            </p>
+            </a>
+            <figcaption>Live at occultation.pages.dev · Stellar nursery scenario</figcaption>
+          </figure>
+          <div class="card-foot">
+            <p class="card-line">Newtonian gravity, 25 scenarios, eight missions and a Study workspace, all in one self-contained HTML file.</p>
+            <p class="card-more"><a href="projects/occultation/">Read the Occultation page <span class="arrow arrow--go" aria-hidden="true">→</span></a></p>
           </div>
         </article>
 
-        <article class="project" id="icarus">
-          <div class="rail">
-            <p class="pnum">03</p>
-            <p class="pmeta"><span>HTML</span><span>Private repo</span><span>In progress</span><span>TSA 2026–27</span></p>
+        <article class="project-card" id="icarus">
+          <div class="card-top">
+            <span class="pnum">03</span>
+            <span class="meta-dots"><span>HTML</span><span>Canvas 2D</span><span>Private repo</span><span>In progress</span><span>TSA 2026–27</span></span>
             <details class="margin-note">
               <summary>note <span class="star" aria-hidden="true">*</span></summary>
               <p>Act I is called Prologue. It opens with pixel-art story slides; the settings screen has brightness and volume controls.</p>
             </details>
           </div>
-          <div class="entry">
-            <h3 class="ptitle">Project Icarus</h3>
+          <div class="card-title">
+            <h3 class="ptitle"><a href="projects/project-icarus/">Project Icarus</a></h3>
             <p class="psub">A deep-space puzzle RPG for TSA · <span class="alias">repo named VideoGame</span></p>
-            <figure class="shot">
+          </div>
+          <figure class="shot shot--card">
+            <a href="projects/project-icarus/" aria-label="Open the Project Icarus project page">
               <img src="images/project-icarus.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the Project Icarus title screen. A white pixel-art MKII spacecraft stands on a dark grid, next to the title PROJECT ICARUS and two buttons, Play and Settings.">
-              <figcaption>Live at tsavideogame.dajinbuuuu.workers.dev · title screen · captured December 17, 2026.</figcaption>
-            </figure>
-            <dl class="notes">
-              <div class="note-row">
-                <dt>What it is</dt>
-                <dd>A deep-space role-playing game that runs in the browser, built for TSA Video Game Design 2026–27. The live build opens on a pixel-art title screen with Play and Settings. The cockpit shows SIM DAY 214, O2 98%, PWR 87% and hull 100%.</dd>
-              </div>
-              <div class="note-row">
-                <dt>What I built</dt>
-                <dd>The game and its cockpit interface. It is playable at the live link and still in progress; the GitHub repo stays private for now.</dd>
-              </div>
-              <div class="note-row">
-                <dt>The hard part</dt>
-                <dd>The TSA prompt bans traditional combat. Players have to get through deep space with character stats, skills and branching dialogue, using them to solve environmental, logical or social puzzles instead of fighting.</dd>
-              </div>
-            </dl>
-            <p class="plinks">
-              <a href="https://tsavideogame.dajinbuuuu.workers.dev/" target="_blank" rel="noopener">Open Project Icarus <span class="arrow" aria-hidden="true">↗</span></a>
-              <span class="private-note">Repo is private</span>
-            </p>
+            </a>
+            <figcaption>Live at tsavideogame.dajinbuuuu.workers.dev · title screen</figcaption>
+          </figure>
+          <div class="card-foot">
+            <p class="card-line">A browser role-playing game for TSA Video Game Design 2026–27, still in progress, with a pixel-art prologue and cockpit HUD.</p>
+            <p class="card-more"><a href="projects/project-icarus/">Read the Project Icarus page <span class="arrow arrow--go" aria-hidden="true">→</span></a></p>
           </div>
         </article>
 
-        <article class="project" id="synapse">
-          <div class="rail">
-            <p class="pnum">04</p>
-            <p class="pmeta"><span>TypeScript</span><span>React 19</span><span>Public repo</span><span>TSA Webmaster</span></p>
+        <article class="project-card" id="synapse">
+          <div class="card-top">
+            <span class="pnum">04</span>
+            <span class="meta-dots"><span>TypeScript</span><span>React 19</span><span>Public repo</span><span>TSA Webmaster</span></span>
             <details class="margin-note">
               <summary>note <span class="star" aria-hidden="true">*</span></summary>
               <p>The app sums up its game loop in three lines: earn XP and RAM, spend it on Hard Drives, then compete in weekly leagues.</p>
             </details>
           </div>
-          <div class="entry">
-            <h3 class="ptitle">Synapse</h3>
-            <p class="psub">A gamified AI literacy course for TSA Webmaster · <span class="alias">repo named TSA-Webmaster</span></p>
-            <dl class="notes">
-              <div class="note-row">
-                <dt>What it is</dt>
-                <dd>An AI literacy course for grades 9–12 that plays like a game. It takes about two hours, needs no account, and saves progress on the device.</dd>
-              </div>
-              <div class="note-row">
-                <dt>What I built</dt>
-                <dd>Six units, from How AI Works to Building LLMs &amp; Neural Nets, plus a capstone where you write an AI policy for your own schoolwork. Around them: XP and RAM to earn, Hard Drives to spend it on, weekly leagues, a reward vault, cosmetics and a profile. Built with React, TypeScript, Vite and Tailwind CSS.</dd>
-              </div>
-              <div class="note-row">
-                <dt>The hard part</dt>
-                <dd>Keeping the course usable without an account: progress, XP, cosmetics, the vault and profiles all live in the browser and save on the device.</dd>
-              </div>
-            </dl>
-            <p class="plinks">
-              <a href="https://github.com/dajinbuuuu-alt/TSA-Webmaster" target="_blank" rel="noopener">Synapse repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-              <span class="private-note">No live site yet</span>
-            </p>
+          <a class="panel panel--outline" href="projects/synapse/" aria-label="Open the Synapse project page">
+            <div class="panel-main">
+              <h3 class="panel-title">Synapse</h3>
+              <span class="panel-sub">A gamified AI literacy course for TSA Webmaster</span>
+            </div>
+            <div class="panel-facts">
+              <span class="fact"><b>Six</b> units + a capstone</span>
+              <span class="fact"><b>About 2</b> hours</span>
+              <span class="fact"><b>No</b> account needed</span>
+            </div>
+          </a>
+          <div class="card-foot">
+            <p class="card-line">Six units and a capstone, with XP, Hard Drives, weekly leagues and a reward vault, all saved on the device with no account.</p>
+            <p class="card-more"><a href="projects/synapse/">Read the Synapse page <span class="arrow arrow--go" aria-hidden="true">→</span></a></p>
           </div>
         </article>
 
-        <article class="project" id="copiliot">
-          <div class="rail">
-            <p class="pnum">05</p>
-            <p class="pmeta"><span>HTML</span><span>WebGL 2</span><span>Private repo</span></p>
+        <article class="project-card" id="copiliot">
+          <div class="card-top">
+            <span class="pnum">05</span>
+            <span class="meta-dots"><span>HTML</span><span>WebGL 2</span><span>Private repo</span></span>
             <details class="margin-note">
               <summary>note <span class="star" aria-hidden="true">*</span></summary>
               <p>The corner hint on the page is the whole manual: drag to create, click to splash.</p>
             </details>
           </div>
-          <div class="entry">
-            <h3 class="ptitle">Copiliot</h3>
-            <p class="psub">Fluid, a real-time WebGL 2 study in one HTML file</p>
-            <dl class="notes">
-              <div class="note-row">
-                <dt>What it is</dt>
-                <dd>A fluid simulation that runs in the browser. Drag to create flows, click to splash. It is one HTML file with no libraries loaded.</dd>
-              </div>
-              <div class="note-row">
-                <dt>What I built</dt>
-                <dd>A real-time GPU simulation in raw WebGL 2. The canvas takes mouse and touch. The page checks for WebGL 2 and floating-point render targets, and shows a plain error message when the browser does not have them.</dd>
-              </div>
-              <div class="note-row">
-                <dt>The hard part</dt>
-                <dd>The effect depends on floating-point render targets on the GPU. If a browser or device lacks WebGL 2, nothing half-works: the page catches it and says what is missing.</dd>
-              </div>
-            </dl>
-            <p class="plinks">
-              <span class="private-note">Private repo · no public link yet</span>
-            </p>
+          <a class="panel panel--ink" href="projects/copiliot/" aria-label="Open the Copiliot project page">
+            <div class="panel-main">
+              <h3 class="panel-title">Copiliot</h3>
+              <span class="panel-sub">Fluid, a real-time WebGL 2 study in one HTML file</span>
+            </div>
+            <div class="panel-facts">
+              <span class="fact"><b>One</b> HTML file</span>
+              <span class="fact"><b>Raw</b> WebGL 2</span>
+              <span class="fact"><b>No</b> libraries</span>
+            </div>
+          </a>
+          <div class="card-foot">
+            <p class="card-line">Drag to create flows, click to splash: a real-time GPU fluid simulation in raw WebGL 2 with no libraries.</p>
+            <p class="card-more"><a href="projects/copiliot/">Read the Copiliot page <span class="arrow arrow--go" aria-hidden="true">→</span></a></p>
           </div>
         </article>
       </section>
@@ -294,7 +251,7 @@
           <li class="repo">
             <div class="repo-main">
               <h3 class="repo-name">Portfolio <span class="repo-alias">this site</span></h3>
-              <p class="repo-desc">The page you are reading: one HTML file, one stylesheet, one script, no build step.</p>
+              <p class="repo-desc">The site you are reading: one overview page, a full page for each main project, one stylesheet and one script. No build step.</p>
             </div>
             <p class="repo-links">
               <a href="https://dajinbuuuu-alt.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio live site <span class="arrow" aria-hidden="true">↗</span></a>
@@ -343,10 +300,32 @@
         </div>
       </section>
 
-      <footer class="colophon">
-        <p>Nine repos in all: five written up above and four under More repos.</p>
-        <p>Built with plain HTML, CSS and JS. No framework, no build step. Set in Fraunces and Instrument Sans.</p>
-        <p>© <span id="year">2026</span> Dajin (Daiyun Chen) · Harlingen, Texas</p>
+      <footer class="site-footer">
+        <div class="footer-lead">
+          <p class="footer-name">Dajin</p>
+          <p class="footer-bio">Daiyun Chen, 14, a high school freshman in Harlingen, Texas. I build small AI models, games and web projects, and write down the real notes here.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Project pages">
+          <p class="footer-title">Projects</p>
+          <ul>
+            <li><a href="projects/cinder/">01 Cinder</a></li>
+            <li><a href="projects/occultation/">02 Occultation</a></li>
+            <li><a href="projects/project-icarus/">03 Project Icarus</a></li>
+            <li><a href="projects/synapse/">04 Synapse</a></li>
+            <li><a href="projects/copiliot/">05 Copiliot</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Site sections">
+          <p class="footer-title">This site</p>
+          <ul>
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#more">More repos</a></li>
+            <li><a href="#now">Now</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+        <p class="footer-small">© <span id="year">2026</span> Dajin (Daiyun Chen) · Harlingen, Texas. Nine repos in all: five written up on their own pages and four under More repos. Built with plain HTML, CSS and JS: no framework, no build step. Set in Fraunces and Instrument Sans. Live snapshots captured December 17, 2026.</p>
       </footer>
     </main>
   </div>

@@ -25,7 +25,7 @@
     }
   }
 
-  // Highlight the section you are reading in the index
+  // Home page: highlight the section you are reading in the index
   var links = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
 
@@ -74,35 +74,47 @@
     if (!A || reduce) return;
 
     var rule = document.querySelector('.margin-rule');
-    var projects = document.querySelectorAll('#work .project');
+    var cards = document.querySelectorAll('#work .project-card');
+    var hero = document.querySelector('.page-hero');
+    var heroVisual = document.querySelector('.hero-visual');
 
     try {
-      // Signature moment: the red margin rule draws down the page, then the
-      // project entries settle in from the margin, one after another.
+      // Home: the red margin rule draws down, then the five project cards
+      // settle in. Project pages: rule, hero text and hero visual ease in.
       if (rule) A.set(rule, { scaleY: 0 });
-      if (projects.length) A.set(projects, { opacity: 0, translateX: -12 });
+      if (cards.length) A.set(cards, { opacity: 0, translateX: -12 });
+      if (hero) A.set(hero, { opacity: 0, translateY: 10 });
+      if (heroVisual) A.set(heroVisual, { opacity: 0, translateY: 12 });
 
       var intro = A.timeline({ easing: 'easeOutQuad' });
-      var start = 0;
 
       if (rule) {
-        intro.add({ targets: rule, scaleY: 1, duration: 680, easing: 'easeOutQuart' }, 0);
-        start = 140;
+        intro.add({ targets: rule, scaleY: 1, duration: 640, easing: 'easeOutQuart' }, 0);
       }
 
-      if (projects.length) {
+      if (cards.length) {
         intro.add({
-          targets: projects,
+          targets: cards,
           opacity: 1,
           translateX: 0,
-          duration: 420,
+          duration: 400,
           delay: A.stagger(70)
-        }, start);
+        }, rule ? 140 : 60);
+      }
+
+      if (hero) {
+        intro.add({ targets: hero, opacity: 1, translateY: 0, duration: 380 }, rule ? 80 : 0);
+      }
+
+      if (heroVisual) {
+        intro.add({ targets: heroVisual, opacity: 1, translateY: 0, duration: 440 }, rule ? 200 : 120);
       }
     } catch (err) {
       // Never leave content hidden if the intro fails.
       if (rule) A.set(rule, { scaleY: 1 });
-      if (projects.length) A.set(projects, { opacity: 1, translateX: 0 });
+      if (cards.length) A.set(cards, { opacity: 1, translateX: 0 });
+      if (hero) A.set(hero, { opacity: 1, translateY: 0 });
+      if (heroVisual) A.set(heroVisual, { opacity: 1, translateY: 0 });
       return;
     }
 

@@ -1,25 +1,37 @@
 # Portfolio
 
-Personal portfolio site of Dajin (Daiyun Chen), a high school student in Harlingen, Texas.
+Personal portfolio site of Dajin (Daiyun Chen), a 14-year-old high school freshman in Harlingen, Texas.
 
-Static single-page site: plain HTML, CSS and JavaScript. No build step.
+Static multi-page site: plain HTML, CSS and JavaScript. No build step.
 
-## Files
+## Pages
 
-- `index.html` — page content: selected work, more repos, now, about
-- `styles.css` — paper-and-ink design, sticky index, mobile layout
-- `script.js` — section highlight, local time, anime.js motion
+- `index.html` — overview: selected work (five main projects), more repos, now, about
+- `projects/cinder/index.html` — Cinder
+- `projects/occultation/index.html` — Occultation
+- `projects/project-icarus/index.html` — Project Icarus (repo named VideoGame)
+- `projects/synapse/index.html` — Synapse (repo named TSA-Webmaster)
+- `projects/copiliot/index.html` — Copiliot
+
+Each project page is a folder with `index.html`, so it loads at `/Portfolio/projects/<name>/`.
+
+## Shared files
+
+- `styles.css` — paper-and-ink design, sticky index, project cards, project pages, mobile layout
+- `script.js` — local time, section highlight, anime.js motion (home intro, project-page entrance, margin notes)
 - `favicon.svg` — site icon
-- `images/` — live snapshots of Occultation and Project Icarus (WebP, 1440×900)
+- `images/` — real WebP snapshots (1440×900, captured December 17, 2026 with headless Chrome):
+  - `occultation.webp`, `occultation-solar.webp`, `occultation-black-hole.webp`
+  - `project-icarus.webp`, `project-icarus-cockpit.webp`, `project-icarus-launch.webp`
 - `vendor/anime.min.js` — anime.js v3.2.2, MIT license (`vendor/anime.LICENSE.md`)
 
-## Snapshots
+## No screenshots
 
-Captured from the live sites with headless Chrome on December 17, 2026 at 1440×900, saved as WebP. Synapse, Copiliot, Cinder and Alearn have no live page or show only a placeholder, so they stay text-only.
+Cinder, Synapse and Copiliot have no live demo or screenshot, so their pages use a typographic hero panel instead. Synapse's built app is in its repo's `Preview` file; it is not deployed.
 
 ## Motion
 
-anime.js draws the red margin rule, settles the project entries once on load, and adds small hover/open tweens on the margin notes. Motion is skipped when `prefers-reduced-motion: reduce` is set. With JavaScript off, the page stays fully visible.
+Home: the red margin rule draws down and the five project cards settle in (under 1 s). Project pages: rule draw, then hero text and hero visual ease in (under 1 s). Margin notes: small hover/open tweens. Motion is skipped for `prefers-reduced-motion: reduce`; everything stays visible with JavaScript off.
 
 ## Type
 

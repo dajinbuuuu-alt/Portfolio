@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Occultation — Dajin (Daiyun Chen)</title>
+  <meta name="description" content="Occultation: a 2-D N-body orbital dynamics simulator in one HTML file. Notes on the physics, the renderer and real screenshots of the live simulator.">
+  <meta name="theme-color" content="#f2ede2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="page-project">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="mobile-bar">
+    <a class="mobile-name" href="../../" aria-label="Dajin, home">Dajin</a>
+    <nav class="mobile-nav" aria-label="Project">
+      <a href="../../#work">← All work</a>
+    </nav>
+  </header>
+
+  <div class="layout layout--project" id="top">
+    <aside class="sidebar sidebar--project">
+      <div class="sidebar-top">
+        <a class="name name--link" href="../../" aria-label="Dajin, home">Dajin</a>
+        <p class="byline">Daiyun Chen <span>14, high school freshman in Harlingen, Texas</span></p>
+
+        <nav class="index" aria-label="Project pages">
+          <p class="index-title">Selected work</p>
+          <ol>
+            <li><a href="../cinder/"><span class="idx">01</span><span>Cinder</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../occultation/" aria-current="page"><span class="idx">02</span><span>Occultation</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../project-icarus/"><span class="idx">03</span><span>Project Icarus</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../synapse/"><span class="idx">04</span><span>Synapse</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../copiliot/"><span class="idx">05</span><span>Copiliot</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../../#work"><span class="idx">←</span><span>All work</span><span class="go" aria-hidden="true">→</span></a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <p>You are on <span class="file">projects/occultation/index.html</span></p>
+        <p>Harlingen, TX · <span id="localTime">–:–</span></p>
+        <p><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub: @dajinbuuuu-alt <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </div>
+    </aside>
+
+    <main class="main main--project" id="main">
+      <span class="margin-rule" aria-hidden="true"></span>
+
+      <article class="project-page">
+        <header class="page-hero">
+          <p class="page-kicker">
+            <span class="pnum">02</span>
+            <span class="meta-dots"><span>HTML</span><span>Canvas 2D</span><span>Public repo</span><span>Live</span></span>
+          </p>
+          <h1 class="page-title">Occultation</h1>
+          <p class="page-sub">A 2-D N-body orbital dynamics simulator in one HTML file</p>
+          <p class="page-links">
+            <a href="https://occultation.pages.dev/" target="_blank" rel="noopener">Open the simulator <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/dajinbuuuu-alt/Occultation" target="_blank" rel="noopener">Occultation repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </p>
+          <div class="hero-note">
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>Inside the simulator, ? lists every shortcut. Space pauses the run, and Alt-drag measures distance and period.</p>
+            </details>
+          </div>
+        </header>
+
+        <div class="hero-visual">
+          <figure class="shot shot--page">
+            <img src="../../images/occultation.webp" width="1440" height="900" decoding="async" alt="Screenshot of the Occultation simulator on its Stellar nursery scenario. The centre shows glowing bodies on curved orbital trails around a young star, with panels on the left and right for the scenario list, controls and body spawner.">
+            <figcaption>Live at occultation.pages.dev · Stellar nursery scenario · captured December 17, 2026.</figcaption>
+          </figure>
+        </div>
+
+        <section class="page-section" aria-labelledby="notes-title">
+          <h2 class="page-h2" id="notes-title"><span class="sec-num">01</span>Notes</h2>
+          <dl class="notes notes--page">
+            <div class="note-row">
+              <dt>What it is</dt>
+              <dd>An orbital dynamics and astrophysics simulator that runs in the browser. The whole simulator is one self-contained HTML file: no install, no build step, no network.</dd>
+            </div>
+            <div class="note-row">
+              <dt>What I built</dt>
+              <dd>Newtonian gravity with a Velocity Verlet integrator and Plummer softening, optional momentum-conserving merges or elastic collisions, and a Canvas 2D renderer with trails, bloom and lensing around black holes. It has 25 scenarios, from the Solar System and a figure-8 three-body orbit to TRAPPIST-1 and a black hole with an accretion disk, plus eight missions and a Study workspace with an H-R diagram, light curves and a timer.</dd>
+            </div>
+            <div class="note-row">
+              <dt>The hard part</dt>
+              <dd>One file holds the physics, renderer, 25 scenarios, missions and study tools. Orbits have to stay trustworthy over long runs, so there is a Conservation panel that prints kinetic, potential and total energy, angular momentum and the drift since load. It lets you check how much error the integrator has picked up.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="page-section" aria-labelledby="views-title">
+          <h2 class="page-h2" id="views-title"><span class="sec-num">02</span>More views</h2>
+          <div class="gallery">
+            <figure class="shot">
+              <img src="../../images/occultation-solar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the Occultation simulator on its Solar System scenario. Curved orbital trails loop around a central star, with bodies in blue, white, yellow and violet orbits between the scenario and spawner panels.">
+              <figcaption>Solar System scenario · captured December 17, 2026.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="../../images/occultation-black-hole.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the Occultation simulator on its Black Hole (Accretion Disk) scenario. A dark disc sits inside a bright golden ring of orbiting gas, with faint spiral trails on a dark starfield.">
+              <figcaption>Black Hole (Accretion Disk) scenario · captured December 17, 2026.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="tech-title">
+          <h2 class="page-h2" id="tech-title"><span class="sec-num">03</span>Tech</h2>
+          <ul class="tech-list">
+            <li>HTML (one file)</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Canvas 2D</li>
+            <li>No build step</li>
+          </ul>
+        </section>
+
+        <section class="page-section" aria-labelledby="links-title">
+          <h2 class="page-h2" id="links-title"><span class="sec-num">04</span>Links</h2>
+          <ul class="link-list">
+            <li>
+              <a href="https://occultation.pages.dev/" target="_blank" rel="noopener">Open the simulator <span class="arrow" aria-hidden="true">↗</span></a>
+              <span class="link-url">occultation.pages.dev</span>
+            </li>
+            <li>
+              <a href="https://github.com/dajinbuuuu-alt/Occultation" target="_blank" rel="noopener">Occultation repo on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              <span class="link-url">github.com/dajinbuuuu-alt/Occultation</span>
+            </li>
+          </ul>
+        </section>
+
+        <nav class="project-nav" aria-label="Project pages">
+          <a class="pn-prev" href="../cinder/"><span>Previous project</span>Cinder</a>
+          <a class="pn-next" href="../project-icarus/"><span>Next project</span>Project Icarus</a>
+        </nav>
+
+        <p class="back-top">
+          <a href="#top">Back to top ↑</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="../../#work">All work on the main page</a>
+        </p>
+      </article>
+
+      <footer class="site-footer">
+        <div class="footer-lead">
+          <p class="footer-name">Dajin</p>
+          <p class="footer-bio">Daiyun Chen, 14, a high school freshman in Harlingen, Texas. I build small AI models, games and web projects, and write down the real notes here.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Project pages">
+          <p class="footer-title">Projects</p>
+          <ul>
+            <li><a href="../cinder/">01 Cinder</a></li>
+            <li><a href="../occultation/">02 Occultation</a></li>
+            <li><a href="../project-icarus/">03 Project Icarus</a></li>
+            <li><a href="../synapse/">04 Synapse</a></li>
+            <li><a href="../copiliot/">05 Copiliot</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Site sections">
+          <p class="footer-title">This site</p>
+          <ul>
+            <li><a href="../../#work">Selected work</a></li>
+            <li><a href="../../#more">More repos</a></li>
+            <li><a href="../../#now">Now</a></li>
+            <li><a href="../../#about">About</a></li>
+            <li><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+        <p class="footer-small">© <span id="year">2026</span> Dajin (Daiyun Chen) · Harlingen, Texas. Nine repos in all: five written up on their own pages and four under More repos. Built with plain HTML, CSS and JS: no framework, no build step. Set in Fraunces and Instrument Sans. Live snapshots captured December 17, 2026.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../vendor/anime.min.js"></script>
+  <script src="../../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copiliot — Dajin (Daiyun Chen)</title>
+  <meta name="description" content="Copiliot: Fluid, a real-time WebGL 2 fluid simulation in one HTML file with no libraries.">
+  <meta name="theme-color" content="#f2ede2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="page-project">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="mobile-bar">
+    <a class="mobile-name" href="../../" aria-label="Dajin, home">Dajin</a>
+    <nav class="mobile-nav" aria-label="Project">
+      <a href="../../#work">← All work</a>
+    </nav>
+  </header>
+
+  <div class="layout layout--project" id="top">
+    <aside class="sidebar sidebar--project">
+      <div class="sidebar-top">
+        <a class="name name--link" href="../../" aria-label="Dajin, home">Dajin</a>
+        <p class="byline">Daiyun Chen <span>14, high school freshman in Harlingen, Texas</span></p>
+
+        <nav class="index" aria-label="Project pages">
+          <p class="index-title">Selected work</p>
+          <ol>
+            <li><a href="../cinder/"><span class="idx">01</span><span>Cinder</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../occultation/"><span class="idx">02</span><span>Occultation</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../project-icarus/"><span class="idx">03</span><span>Project Icarus</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../synapse/"><span class="idx">04</span><span>Synapse</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../copiliot/" aria-current="page"><span class="idx">05</span><span>Copiliot</span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a href="../../#work"><span class="idx">←</span><span>All work</span><span class="go" aria-hidden="true">→</span></a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <p>You are on <span class="file">projects/copiliot/index.html</span></p>
+        <p>Harlingen, TX · <span id="localTime">–:–</span></p>
+        <p><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub: @dajinbuuuu-alt <span class="arrow" aria-hidden="true">↗</span></a></p>
+      </div>
+    </aside>
+
+    <main class="main main--project" id="main">
+      <span class="margin-rule" aria-hidden="true"></span>
+
+      <article class="project-page">
+        <header class="page-hero">
+          <p class="page-kicker">
+            <span class="pnum">05</span>
+            <span class="meta-dots"><span>HTML</span><span>WebGL 2</span><span>Private repo</span></span>
+          </p>
+          <h1 class="page-title">Copiliot</h1>
+          <p class="page-sub">Fluid, a real-time WebGL 2 study in one HTML file</p>
+          <p class="page-links">
+            <span class="private-note">Private repo · no public link yet</span>
+          </p>
+          <div class="hero-note">
+            <details class="margin-note">
+              <summary>note <span class="star" aria-hidden="true">*</span></summary>
+              <p>The corner hint on the page is the whole manual: drag to create, click to splash.</p>
+            </details>
+          </div>
+        </header>
+
+        <div class="hero-visual">
+          <div class="hero-panel hero-panel--ink">
+            <p class="hp-note">Private repo. There is no public demo to link to.</p>
+            <p class="hp-statement">Drag to make flow. Click to splash.</p>
+            <dl class="hp-facts">
+              <div><dt>Files</dt><dd>One HTML file</dd></div>
+              <div><dt>Graphics</dt><dd>Raw WebGL 2</dd></div>
+              <div><dt>Libraries</dt><dd>None</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <section class="page-section" aria-labelledby="notes-title">
+          <h2 class="page-h2" id="notes-title"><span class="sec-num">01</span>Notes</h2>
+          <dl class="notes notes--page">
+            <div class="note-row">
+              <dt>What it is</dt>
+              <dd>A fluid simulation that runs in the browser. Drag to create flows, click to splash. It is one HTML file with no libraries loaded.</dd>
+            </div>
+            <div class="note-row">
+              <dt>What I built</dt>
+              <dd>A real-time GPU simulation in raw WebGL 2. The canvas takes mouse and touch. The page checks for WebGL 2 and floating-point render targets, and shows a plain error message when the browser does not have them.</dd>
+            </div>
+            <div class="note-row">
+              <dt>The hard part</dt>
+              <dd>The effect depends on floating-point render targets on the GPU. If a browser or device lacks WebGL 2, nothing half-works: the page catches it and says what is missing.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="page-section" aria-labelledby="tech-title">
+          <h2 class="page-h2" id="tech-title"><span class="sec-num">02</span>Tech</h2>
+          <ul class="tech-list">
+            <li>HTML (one file)</li>
+            <li>JavaScript</li>
+            <li>WebGL 2</li>
+            <li>Floating-point render targets</li>
+            <li>Mouse and touch input</li>
+            <li>No libraries</li>
+          </ul>
+        </section>
+
+        <section class="page-section" aria-labelledby="links-title">
+          <h2 class="page-h2" id="links-title"><span class="sec-num">03</span>Links</h2>
+          <ul class="link-list">
+            <li class="link-none">Private repo. No public link yet.</li>
+          </ul>
+        </section>
+
+        <nav class="project-nav" aria-label="Project pages">
+          <a class="pn-prev" href="../synapse/"><span>Previous project</span>Synapse</a>
+          <a class="pn-next" href="../cinder/"><span>Next project</span>Cinder</a>
+        </nav>
+
+        <p class="back-top">
+          <a href="#top">Back to top ↑</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="../../#work">All work on the main page</a>
+        </p>
+      </article>
+
+      <footer class="site-footer">
+        <div class="footer-lead">
+          <p class="footer-name">Dajin</p>
+          <p class="footer-bio">Daiyun Chen, 14, a high school freshman in Harlingen, Texas. I build small AI models, games and web projects, and write down the real notes here.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Project pages">
+          <p class="footer-title">Projects</p>
+          <ul>
+            <li><a href="../cinder/">01 Cinder</a></li>
+            <li><a href="../occultation/">02 Occultation</a></li>
+            <li><a href="../project-icarus/">03 Project Icarus</a></li>
+            <li><a href="../synapse/">04 Synapse</a></li>
+            <li><a href="../copiliot/">05 Copiliot</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Site sections">
+          <p class="footer-title">This site</p>
+          <ul>
+            <li><a href="../../#work">Selected work</a></li>
+            <li><a href="../../#more">More repos</a></li>
+            <li><a href="../../#now">Now</a></li>
+            <li><a href="../../#about">About</a></li>
+            <li><a href="https://github.com/dajinbuuuu-alt" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+        <p class="footer-small">© <span id="year">2026</span> Dajin (Daiyun Chen) · Harlingen, Texas. Nine repos in all: five written up on their own pages and four under More repos. Built with plain HTML, CSS and JS: no framework, no build step. Set in Fraunces and Instrument Sans. Live snapshots captured December 17, 2026.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../vendor/anime.min.js"></script>
+  <script src="../../script.js"></script>
+</body>
+</html>
