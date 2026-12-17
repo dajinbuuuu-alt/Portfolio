@@ -11,7 +11,7 @@ Static multi-page site: plain HTML, CSS and JavaScript. No build step.
 - `projects/occultation/index.html` — Occultation
 - `projects/project-icarus/index.html` — Project Icarus (repo named VideoGame)
 - `projects/synapse/index.html` — Synapse (repo named TSA-Webmaster)
-- `projects/copiliot/index.html` — Copiliot
+- `projects/nstokes/index.html` — nStokes (live demo at https://dajinbuuuu-alt.github.io/nStokes/); the old `projects/copiliot/` URL redirects to it
 
 Each project page is a folder with `index.html`, so it loads at `/Portfolio/projects/<name>/`.
 
@@ -23,11 +23,12 @@ Each project page is a folder with `index.html`, so it loads at `/Portfolio/proj
 - `images/` — real WebP snapshots (1440×900, captured December 17, 2026 with headless Chrome):
   - `occultation.webp`, `occultation-solar.webp`, `occultation-black-hole.webp`
   - `project-icarus.webp`, `project-icarus-cockpit.webp`, `project-icarus-launch.webp`
+  - `nstokes.webp`
 - `vendor/anime.min.js` — anime.js v3.2.2, MIT license (`vendor/anime.LICENSE.md`)
 
 ## No screenshots
 
-Cinder, Synapse and Copiliot have no live demo or screenshot, so their pages use a typographic hero panel instead. Synapse's built app is in its repo's `Preview` file; it is not deployed.
+Cinder and Synapse have no live demo or screenshot, so their pages use a typographic hero panel instead. Synapse's built app is in its repo's `Preview` file; it is not deployed.
 
 ## Motion
 
