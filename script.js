@@ -1,6 +1,190 @@
 (function () {
   'use strict';
 
+  // In-place text editing. "Edit text" makes every text block on the page
+  // editable. Changes save in this browser only (localStorage), not in the repo.
+  (function () {
+    if (!document.body) return;
+
+    var body = document.body;
+    var SKIP = 'script, style, noscript, template, svg, canvas, .edit-bar';
+    var KEY = 'dajin-edit:v1:' + location.pathname;
+    var editables = [];
+
+    // Path from <body> to the element; stable while the page structure is.
+    var keyFor = function (el) {
+      var parts = [];
+      var cur = el;
+      while (cur && cur !== body) {
+        var i = 1;
+        var sib = cur;
+        while ((sib = sib.previousElementSibling)) i++;
+        parts.unshift(cur.tagName.toLowerCase() + ':' + i);
+        cur = cur.parentElement;
+      }
+      return parts.join('/');
+    };
+
+    // Pick the outer-most element for each run of visible text, so editable
+    // regions never sit inside one another.
+    var collect = function () {
+      var found = [];
+      var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          var parent = node.parentElement;
+          if (!parent || parent.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var node;
+      while ((node = walker.nextNode())) {
+        var parent = node.parentElement;
+        if (found.indexOf(parent) === -1) found.push(parent);
+      }
+      editables = found.filter(function (el) {
+        return !found.some(function (other) { return other !== el && other.contains(el); });
+      });
+    };
+
+    var readStore = function () {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    };
+
+    var saved = readStore();
+    collect();
+    if (saved && typeof saved === 'object') {
+      var byKey = {};
+      editables.forEach(function (el) { byKey[keyFor(el)] = el; });
+      Object.keys(saved).forEach(function (key) {
+        if (typeof saved[key] === 'string' && byKey[key]) {
+          byKey[key].innerHTML = saved[key];
+        }
+      });
+    }
+
+    // Small fixed bar with the toggle, save note and reset button.
+    var bar = document.createElement('div');
+    bar.className = 'edit-bar';
+    bar.setAttribute('data-edit-skip', '');
+    var status = document.createElement('span');
+    status.className = 'edit-status';
+    status.textContent = 'Saved in this browser';
+    status.hidden = true;
+    var resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'edit-btn';
+    resetBtn.textContent = 'Reset';
+    resetBtn.hidden = true;
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'edit-btn';
+    toggle.textContent = 'Edit text';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.id = 'editToggle';
+    resetBtn.id = 'editReset';
+    bar.appendChild(status);
+    bar.appendChild(resetBtn);
+    bar.appendChild(toggle);
+    body.appendChild(bar);
+
+    var on = false;
+    var dirty = false;
+    var saveTimer = null;
+
+    var save = function () {
+      if (!dirty) return;
+      var data = {};
+      editables.forEach(function (el) { data[keyFor(el)] = el.innerHTML; });
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(data));
+        dirty = false;
+      } catch (err) {
+        // Storage may be full or blocked; editing still works for this visit.
+      }
+    };
+
+    var queueSave = function () {
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(save, 200);
+    };
+
+    var setEditable = function (state) {
+      editables.forEach(function (el) {
+        if (state) {
+          el.setAttribute('contenteditable', 'plaintext-only');
+          // Browsers without plaintext-only fall back to normal editing.
+          if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true');
+          el.setAttribute('spellcheck', 'true');
+        } else {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('spellcheck');
+        }
+      });
+    };
+
+    var setMode = function (state) {
+      if (on === state) return;
+      on = state;
+      body.classList.toggle('edit-mode', on);
+      setEditable(on);
+      toggle.textContent = on ? 'Done' : 'Edit text';
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      status.hidden = !on;
+      resetBtn.hidden = !on;
+      if (!on) save();
+    };
+
+    toggle.addEventListener('click', function () { setMode(!on); });
+    resetBtn.addEventListener('click', function () {
+      try { window.localStorage.removeItem(KEY); } catch (err) {}
+      window.location.reload();
+    });
+
+    body.addEventListener('input', function (e) {
+      if (!on) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.edit-bar')) return;
+      dirty = true;
+      queueSave();
+    });
+
+    // Links stay editable instead of navigating while edit mode is on.
+    body.addEventListener('click', function (e) {
+      if (!on) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('[contenteditable]') && t.closest('a[href]')) e.preventDefault();
+    });
+
+    // Paste as plain text only, even in browsers without plaintext-only.
+    body.addEventListener('paste', function (e) {
+      if (!on) return;
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('[contenteditable]')) return;
+      if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+        e.preventDefault();
+        var text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
+        document.execCommand('insertText', false, text);
+      }
+    });
+
+    body.addEventListener('keydown', function (e) {
+      if (on && e.key === 'Escape') {
+        setMode(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener('beforeunload', function () {
+      if (on) save();
+    });
+  })();
+
   // Footer year
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
