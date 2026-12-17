@@ -1726,6 +1726,22 @@ a:hover .arrow--go {
   color: var(--ink);
 }
 
+.edit-btn--go {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.edit-btn--go:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--ink);
+}
+
+.edit-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
 .edit-btn[hidden],
 .edit-status[hidden] {
   display: none;

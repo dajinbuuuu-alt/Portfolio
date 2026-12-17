@@ -2,20 +2,36 @@
   'use strict';
 
   // In-place text editing. "Edit text" makes every text block on the page
-  // editable. Changes save in this browser only (localStorage), not in the repo.
+  // editable. Changes save in this browser (localStorage); "Save to site"
+  // commits them to the HTML files in the GitHub repo so everyone sees them.
   (function () {
     if (!document.body) return;
 
     var body = document.body;
     var SKIP = 'script, style, noscript, template, svg, canvas, .edit-bar';
-    var KEY = 'dajin-edit:v1:' + location.pathname;
+    var PREFIX = 'dajin-edit:v1:';
+    var KEY = PREFIX + location.pathname;
+    var REPO = 'dajinbuuuu-alt/Portfolio';
+    var API = 'https://api.github.com/repos/' + REPO + '/contents/';
     var editables = [];
+    var baseline = {};
 
-    // Path from <body> to the element; stable while the page structure is.
-    var keyFor = function (el) {
+    // Site root path, e.g. "/Portfolio/" on GitHub Pages or "/" locally.
+    var SITE_ROOT = (function () {
+      var script = document.querySelector('script[src$="script.js"]');
+      if (!script) return '/';
+      try {
+        return new URL(script.getAttribute('src'), location.href).pathname.replace(/script\.js$/, '');
+      } catch (err) {
+        return '/';
+      }
+    })();
+
+    // Path from the root element to el; stable while the page structure is.
+    var keyIn = function (el, root) {
       var parts = [];
       var cur = el;
-      while (cur && cur !== body) {
+      while (cur && cur !== root) {
         var i = 1;
         var sib = cur;
         while ((sib = sib.previousElementSibling)) i++;
@@ -24,12 +40,13 @@
       }
       return parts.join('/');
     };
+    var keyFor = function (el) { return keyIn(el, body); };
 
     // Pick the outer-most element for each run of visible text, so editable
     // regions never sit inside one another.
-    var collect = function () {
+    var collectIn = function (root) {
       var found = [];
-      var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode: function (node) {
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
           var parent = node.parentElement;
@@ -42,9 +59,29 @@
         var parent = node.parentElement;
         if (found.indexOf(parent) === -1) found.push(parent);
       }
-      editables = found.filter(function (el) {
+      return found.filter(function (el) {
         return !found.some(function (other) { return other !== el && other.contains(el); });
       });
+    };
+
+    var collect = function () {
+      editables = collectIn(body);
+      baseline = {};
+      editables.forEach(function (el) { baseline[keyFor(el)] = el.innerHTML; });
+    };
+
+    // Keep the live clock and year out of saved edits: they change on their own.
+    var normHtml = function (html, originalHtml) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var orig = document.createElement('div');
+      orig.innerHTML = originalHtml || '';
+      ['#localTime', '#year'].forEach(function (sel) {
+        var live = box.querySelector(sel);
+        var o = orig.querySelector(sel);
+        if (live && o) live.textContent = o.textContent;
+      });
+      return box.innerHTML;
     };
 
     var readStore = function () {
@@ -59,23 +96,27 @@
     var saved = readStore();
     collect();
     if (saved && typeof saved === 'object') {
-      var byKey = {};
-      editables.forEach(function (el) { byKey[keyFor(el)] = el; });
-      Object.keys(saved).forEach(function (key) {
-        if (typeof saved[key] === 'string' && byKey[key]) {
-          byKey[key].innerHTML = saved[key];
+      editables.forEach(function (el) {
+        var key = keyFor(el);
+        if (typeof saved[key] === 'string' && saved[key] !== baseline[key]) {
+          el.innerHTML = normHtml(saved[key], baseline[key]);
         }
       });
     }
 
-    // Small fixed bar with the toggle, save note and reset button.
+    // Small fixed bar with the toggle, publish, reset buttons and a note.
     var bar = document.createElement('div');
     bar.className = 'edit-bar';
     bar.setAttribute('data-edit-skip', '');
     var status = document.createElement('span');
     status.className = 'edit-status';
-    status.textContent = 'Saved in this browser';
+    status.textContent = '';
     status.hidden = true;
+    var publishBtn = document.createElement('button');
+    publishBtn.type = 'button';
+    publishBtn.className = 'edit-btn edit-btn--go';
+    publishBtn.textContent = 'Save to site';
+    publishBtn.hidden = true;
     var resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'edit-btn';
@@ -87,8 +128,10 @@
     toggle.textContent = 'Edit text';
     toggle.setAttribute('aria-pressed', 'false');
     toggle.id = 'editToggle';
+    publishBtn.id = 'editPublish';
     resetBtn.id = 'editReset';
     bar.appendChild(status);
+    bar.appendChild(publishBtn);
     bar.appendChild(resetBtn);
     bar.appendChild(toggle);
     body.appendChild(bar);
@@ -96,17 +139,56 @@
     var on = false;
     var dirty = false;
     var saveTimer = null;
+    var publishing = false;
+    var statusMsg = '';
+
+    var hasStored = function () {
+      try {
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var k = window.localStorage.key(i);
+          if (k && k.indexOf(PREFIX) === 0) return true;
+        }
+      } catch (err) {}
+      return false;
+    };
+
+    var pendingStored = hasStored();
+
+    var refreshBar = function () {
+      toggle.textContent = on ? 'Done' : 'Edit text';
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      resetBtn.hidden = !on || publishing;
+      publishBtn.hidden = !(on || pendingStored || publishing);
+      publishBtn.disabled = publishing;
+      status.hidden = !(statusMsg || on || pendingStored || publishing);
+      status.textContent = statusMsg || 'Saved in this browser';
+    };
+
+    var setStatus = function (msg) {
+      statusMsg = msg || '';
+      pendingStored = hasStored();
+      refreshBar();
+    };
 
     var save = function () {
+      window.clearTimeout(saveTimer);
       if (!dirty) return;
       var data = {};
-      editables.forEach(function (el) { data[keyFor(el)] = el.innerHTML; });
+      var count = 0;
+      editables.forEach(function (el) {
+        var key = keyFor(el);
+        var html = normHtml(el.innerHTML, baseline[key] || '');
+        if (html !== baseline[key]) { data[key] = html; count++; }
+      });
       try {
-        window.localStorage.setItem(KEY, JSON.stringify(data));
+        if (count) window.localStorage.setItem(KEY, JSON.stringify(data));
+        else window.localStorage.removeItem(KEY);
         dirty = false;
       } catch (err) {
         // Storage may be full or blocked; editing still works for this visit.
       }
+      pendingStored = hasStored();
+      refreshBar();
     };
 
     var queueSave = function () {
@@ -133,14 +215,132 @@
       on = state;
       body.classList.toggle('edit-mode', on);
       setEditable(on);
-      toggle.textContent = on ? 'Done' : 'Edit text';
-      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      status.hidden = !on;
-      resetBtn.hidden = !on;
       if (!on) save();
+      if (on) statusMsg = '';
+      refreshBar();
+    };
+
+    var b64encode = function (str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    };
+
+    var b64decode = function (s) {
+      var bin = atob(String(s || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    };
+
+    // Apply saved edits to the HTML source of a page, using the same element
+    // keys the editor uses in the browser.
+    var applyEditsToSource = function (source, edits) {
+      var doc = new DOMParser().parseFromString(source, 'text/html');
+      if (!doc || !doc.body) return source;
+      var map = {};
+      collectIn(doc.body).forEach(function (el) { map[keyIn(el, doc.body)] = el; });
+      Object.keys(edits).forEach(function (key) {
+        var el = map[key];
+        if (el && typeof edits[key] === 'string') {
+          el.innerHTML = normHtml(edits[key], el.innerHTML);
+        }
+      });
+      return '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
+    };
+
+    var getToken = function () {
+      var token = '';
+      try { token = window.sessionStorage.getItem('dajin-edit-token') || ''; } catch (err) {}
+      if (!token) {
+        token = window.prompt('Paste a GitHub fine-grained token with Contents read and write access to ' + REPO + '. It stays in this browser tab.');
+        token = token ? token.trim() : '';
+        if (token) { try { window.sessionStorage.setItem('dajin-edit-token', token); } catch (err) {} }
+      }
+      return token;
+    };
+
+    var publishFile = function (item, token) {
+      var headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+      return window.fetch(API + item.file + '?ref=main', { headers: headers, cache: 'no-store' })
+        .then(function (res) {
+          if (res.status === 401) { var e1 = new Error('GitHub did not accept the token'); e1.token = true; throw e1; }
+          if (res.status === 404) throw new Error('The token cannot open ' + item.file);
+          if (!res.ok) throw new Error('GitHub error ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var source = b64decode(data.content);
+          var updated = applyEditsToSource(source, item.edits);
+          if (updated === source) return false;
+          return window.fetch(API + item.file, {
+            method: 'PUT',
+            headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Update text in ' + item.file + ' from the in-browser editor',
+              content: b64encode(updated),
+              sha: data.sha,
+              branch: 'main'
+            })
+          }).then(function (res) {
+            if (res.status === 401) { var e2 = new Error('GitHub did not accept the token'); e2.token = true; throw e2; }
+            if (res.status === 409 || res.status === 422) throw new Error('The site file changed on GitHub. Reload and try again.');
+            if (!res.ok) throw new Error('GitHub error ' + res.status);
+            return true;
+          });
+        });
+    };
+
+    var publish = function () {
+      if (publishing) return;
+      if (on) save();
+      var items = [];
+      try {
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var key = window.localStorage.key(i);
+          if (!key || key.indexOf(PREFIX) !== 0) continue;
+          var pathName = key.slice(PREFIX.length);
+          if (pathName.indexOf(SITE_ROOT) !== 0) continue;
+          var rel = pathName.slice(SITE_ROOT.length);
+          var file = rel === '' ? 'index.html' : (/^projects\/[a-z0-9-]+\/$/.test(rel) ? rel + 'index.html' : null);
+          if (!file) continue;
+          var edits = JSON.parse(window.localStorage.getItem(key) || 'null');
+          if (edits && typeof edits === 'object' && Object.keys(edits).length) {
+            items.push({ key: key, file: file, edits: edits });
+          }
+        }
+      } catch (err) {}
+      if (!items.length) { setStatus('No edits to save yet'); return; }
+      var token = getToken();
+      if (!token) return;
+      publishing = true;
+      statusMsg = 'Saving to site…';
+      refreshBar();
+      var savedCount = 0;
+      var chain = Promise.resolve();
+      items.forEach(function (item) {
+        chain = chain.then(function () {
+          return publishFile(item, token).then(function (changed) {
+            if (changed) savedCount++;
+            try { window.localStorage.removeItem(item.key); } catch (err) {}
+          });
+        });
+      });
+      chain.then(function () {
+        publishing = false;
+        setStatus(savedCount ? 'Saved to site. It goes live in about a minute.' : 'The site already has these edits.');
+      }).catch(function (err) {
+        publishing = false;
+        if (err && err.token) { try { window.sessionStorage.removeItem('dajin-edit-token'); } catch (e) {} }
+        setStatus((err && err.message) || 'Could not save to the site');
+      });
     };
 
     toggle.addEventListener('click', function () { setMode(!on); });
+    publishBtn.addEventListener('click', publish);
     resetBtn.addEventListener('click', function () {
       try { window.localStorage.removeItem(KEY); } catch (err) {}
       window.location.reload();
@@ -183,6 +383,8 @@
     window.addEventListener('beforeunload', function () {
       if (on) save();
     });
+
+    refreshBar();
   })();
 
   // Footer year

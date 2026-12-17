@@ -18,7 +18,7 @@ Each project page is a folder with `index.html`, so it loads at `/Portfolio/proj
 ## Shared files
 
 - `styles.css` — paper-and-ink design, sticky index, project cards, project pages, mobile layout
-- `script.js` — local time, section highlight, anime.js motion (home intro, project-page entrance, margin notes), in-place text editing ("Edit text" button; changes save in this browser only, not in the repo)
+- `script.js` — local time, section highlight, anime.js motion (home intro, project-page entrance, margin notes), in-place text editing ("Edit text" saves in this browser; "Save to site" commits the edited page HTML to GitHub `main` using a fine-grained token)
 - `favicon.svg` — site icon
 - `images/` — real WebP snapshots (1440×900, captured December 17, 2026 with headless Chrome):
   - `occultation.webp`, `occultation-solar.webp`, `occultation-black-hole.webp`
